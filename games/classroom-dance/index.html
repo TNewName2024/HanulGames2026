@@ -176,8 +176,8 @@ function input(source,value) {
   else setPose(keyboard||pointer);
 }
 function press(source) {
-  if(mode==='playing') input(source,true);
-  else start();
+  if(mode!=='playing') start();
+  input(source,true);
 }
 addEventListener('keydown',e=>{
   if(e.code!=='Space' || e.altKey || e.ctrlKey || e.metaKey) return;
@@ -186,13 +186,14 @@ addEventListener('keydown',e=>{
 });
 addEventListener('keyup',e=>{if(e.code==='Space') input('key',false);});
 addEventListener('blur',()=>{input('key',false);input('pointer',false);});
-$('result').addEventListener('pointerdown',e=>{if(e.isPrimary && e.button===0) press('pointer');});
-canvas.addEventListener('pointerdown',e=>{
+function beginPointer(e) {
   if(!e.isPrimary || e.button!==0) return;
   e.preventDefault();
   canvas.setPointerCapture(e.pointerId);
   press('pointer');
-});
+}
+$('result').addEventListener('pointerdown',beginPointer);
+canvas.addEventListener('pointerdown',beginPointer);
 for(const event of ['pointerup','pointercancel','lostpointercapture']) {
   canvas.addEventListener(event,e=>{if(e.isPrimary)input('pointer',false);});
 }
