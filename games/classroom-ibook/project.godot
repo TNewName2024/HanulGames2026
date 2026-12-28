@@ -23,24 +23,7 @@ window/stretch/aspect="expand"
 
 renderer/rendering_method="gl_compatibility"
 
-[gui]
-
-theme/custom_font="res://emoji_fallback/emoji_fallback_font.tres"
-theme/custom="res://fallback_fonts/_agon_default_theme.tres"
-theme/custom="res://fallback_fonts/_agon_default_theme.tres"
-theme/custom="res://fallback_fonts/_agon_default_theme.tres"
-theme/custom="res://fallback_fonts/_agon_default_theme.tres"
-
-
-
-
-
-
-
-
-
 [autoload]
 
 GameInput="*res://scaffold/game_input.gd"
 GameAudio="*res://scaffold/game_audio.gd"
-AgonDebug="*res://scaffold/agon_debug.gd"

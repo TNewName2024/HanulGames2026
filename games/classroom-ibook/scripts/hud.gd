@@ -183,7 +183,7 @@ func _build_bubble() -> void:
 	_root.add_child(_bubble)
 	var v := _column(_bubble, 0)
 	v.add_child(_label("정보 선생님", 22, Color("5c6880")))
-	_bubble_text = _label("“너 1점 감점”", 60, RED)
+	_bubble_text = _label("너 1점 감점", 60, RED)
 	v.add_child(_bubble_text)
 	_bubble_sub = _label("", 24)
 	v.add_child(_bubble_sub)
@@ -211,9 +211,9 @@ func _build_title() -> void:
 	foot.name = "Foot"
 	_title.add_child(foot)
 	var f := _column(foot, 8)
-	f.add_child(_label("화면 꾹 누르기 · Space = 게임 (1초에 1점)", 24))
+	f.add_child(_label("화면 꾹 누르기 / Space = 게임 (1초에 1점)", 24))
 	f.add_child(_label("선생님이 돌아보기 전에 손 떼기!", 24, RED))
-	f.add_child(_label("15점을 넘기면 정보 이수 · 감점은 2번까지", 21, Color("5c6880")))
+	f.add_child(_label("15점을 넘기면 정보 이수 / 감점은 2번까지", 21, Color("5c6880")))
 	_start = _button("수업 시작", 36, func() -> void: start_pressed.emit())
 	f.add_child(_start)
 	_start.grab_focus.call_deferred()
@@ -243,7 +243,7 @@ func _build_result() -> void:
 	_card.add_theme_stylebox_override("panel", _box(PAPER, 20, 26, INK, 4))
 	centre.add_child(_card)
 	var v := _column(_card, 16)
-	v.add_child(_label("2학년 정보 교과 · 수업 태도 확인서", 24, Color("5c6880")))
+	v.add_child(_label("2학년 정보 교과 / 수업 태도 확인서", 24, Color("5c6880")))
 	var holder := Control.new()
 	holder.custom_minimum_size = Vector2(560, 310)
 	v.add_child(holder)
@@ -350,14 +350,14 @@ func set_demerits(n: int) -> void:
 		_dots[i].add_theme_stylebox_override("panel", box)
 
 func set_activity(playing: bool) -> void:
-	var text := "게임 중!  손 떼면 숨기기" if playing else "공부하는 척… 꾹 눌러 게임"
+	var text := "게임 중!  손 떼면 숨기기" if playing else "공부하는 척... 꾹 눌러 게임"
 	if _pill_label.text == text:
 		return
 	_pill_label.text = text
 	_pill.add_theme_stylebox_override("panel", _box(Color("ffe08a") if playing else PAPER, 30, 12, INK, 4))
 
 func say_caught(n: int) -> void:
-	_bubble_sub.text = "감점 %d회 · 게임 점수는 그대로!" % n if n < 3 else "감점 3회… 더는 안 됩니다!"
+	_bubble_sub.text = "감점 %d회 / 게임 점수는 그대로!" % n if n < 3 else "감점 3회... 더는 안 됩니다!"
 	_bubble.show()
 	_pill.hide()
 	layout()
@@ -405,7 +405,7 @@ func show_result(success: bool, score: int, demerits: int, on_stamp: Callable) -
 		_stamp.setup("선생님 몰래 컴퓨터하면서", "정보 이수", RED)
 	else:
 		_stamp.setup("", "정보 미이수", Color("b3141c"))
-	_result_info.text = "게임 점수 %d점  ·  감점 %d회" % [score, demerits]
+	_result_info.text = "게임 점수 %d점  /  감점 %d회" % [score, demerits]
 	_retry.disabled = true
 	_retry.modulate.a = 0.0
 	_stamp.modulate.a = 0.0

@@ -45,9 +45,15 @@ func _ready() -> void:
 	var font := load("res://assets/fonts/jua/Jua-Regular.ttf") as FontFile
 	var stamp_font := load("res://assets/fonts/blackhan/BlackHanSans-Regular.ttf") as FontFile
 	for n: String in ["front", "back", "peek", "angry"]:
-		_tex[n] = load("res://assets/teacher/%s.png" % n)
-	for n: String in ["caught_voice", "hmm", "fail_voice", "writing", "typing", "stamp", "win", "bell"]:
-		_sounds[n] = load("res://assets/audio/%s.mp3" % n)
+		_tex[n] = load("res://assets/teacher/%s.svg" % n)
+	_sounds["caught_voice"] = _blip(390, 90, 0.65, 0.4)
+	_sounds["fail_voice"] = _blip(215, 60, 0.83, 0.4)
+	_sounds["hmm"] = _blip(155, 275, 0.44, 0.32)
+	_sounds["writing"] = _blip(1240, 720, 0.29, 0.045)
+	_sounds["typing"] = _blip(185, 55, 0.099, 0.15)
+	_sounds["stamp"] = _blip(119, 39, 0.21, 0.7)
+	_sounds["win"] = _blip(460, 1390, 0.62, 0.32)
+	_sounds["bell"] = _blip(1290, 1240, 0.54, 0.22)
 	_sounds["tick"] = _blip(880.0, 1320.0, 0.09, 0.3)
 	_sounds["jump"] = _blip(300.0, 700.0, 0.12, 0.35)
 	_sounds["alert"] = _blip(520.0, 130.0, 0.5, 0.55)
@@ -67,8 +73,10 @@ func _ready() -> void:
 	for p: AudioStreamPlayer in [_writing, _typing, _voice]:
 		p.bus = &"SFX"
 		add_child(p)
-	(_sounds["writing"] as AudioStreamMP3).loop = true
-	(_sounds["typing"] as AudioStreamMP3).loop = true
+	for key in ["writing", "typing"]:
+		var sound := _sounds[key] as AudioStreamWAV
+		sound.loop_end = sound.data.size() >> 1
+		sound.loop_mode = AudioStreamWAV.LOOP_FORWARD
 	_writing.stream = _sounds["writing"]
 	_writing.volume_db = -12.0
 	_typing.stream = _sounds["typing"]
