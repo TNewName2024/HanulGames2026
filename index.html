@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="ko">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>한울 게임즈 2026</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;color:#192755;font:16px system-ui,sans-serif;background:#eff6ff;background-image:radial-gradient(#ccdef6 1px,transparent 1px);background-size:18px 18px}
+main{width:min(1100px,90%);margin:7vh auto}
+header{display:flex;align-items:center;gap:12px;border-bottom:3px solid;padding-bottom:18px;font:900 19px monospace}
+b{background:#ffd750;border:2px solid;border-radius:8px;padding:4px 9px}
+h1{font-size:clamp(32px,6vw,60px);letter-spacing:-.06em;margin:40px 0 24px}
+section{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(310px,100%),1fr));gap:24px}
+a{color:inherit;background:white;border:3px solid;border-radius:20px;box-shadow:0 6px;overflow:hidden;text-decoration:none;transition:transform .15s}
+a:hover,a:focus-visible{transform:translateY(-5px)}
+figure{margin:0;display:grid;place-items:center;background:linear-gradient(#74baff,#d2f5ff);height:210px;border-bottom:3px solid;font-size:68px}
+article{padding:20px}strong{font:900 23px Arial}p{line-height:1.6;margin-bottom:0;word-break:keep-all}
+span{float:right;background:#ffdb42;border:2px solid;border-radius:50%;width:34px;line-height:30px;text-align:center}
+</style>
+<main><header>HANUL GAMES <b>2026</b></header><h1>게임 선택</h1><section></section></main>
+<script>
+// 새 게임은 games/폴더명/index.html 로 업로드하고 아래 배열에 한 줄 추가하세요.
+// 예시  ['jump', '점프', '장애물을 뛰어넘으세요!', '🚀'],
+const games=[
+ ['tower-stack','TOWER STACK','60초 동안 블록을 최대한 높이 쌓아보세요!'],
+ ['classroom-dance','선생님 몰래 춤추기','60초 동안 선생님 눈을 피해 춤추고 점수를 모으세요!', '🕺'],
+ ['dice-boom','다이스 붐!','주사위를 굴리고 타이밍을 맞춰 60초 안에 폐공장 90칸을 철거하세요!', '🎲'],
+ ['upgrade-the-bow','Upgrade The Bow','화살표가 중앙에 올 때 눌러 활을 5강까지 강화하세요!', '🏹'],
+ ['classroom-ibook','선생님 몰래 아이북','선생님 눈을 피해 아이북으로 게임하세요!', '💻'],
+ ['grid-target','3D 그리드 표적','60초 동안 사각형 표적을 맞히세요! 정중앙은 +5점!', '🎯'],
+]
+for(const [folder,title,description,icon] of games){
+ const link=document.createElement('a')
+ link.href='./games/'+folder+'/index.html'
+ link.innerHTML='<figure aria-hidden="true"></figure><article><span>▶</span><strong></strong><p></p></article>'
+ link.querySelector('strong').textContent=title
+ link.querySelector('p').textContent=description
+ const art=link.querySelector('figure')
+ art.textContent=icon||'🎮'
+ if(folder==='tower-stack')art.innerHTML=`<svg viewBox="0 0 300 210" height="210"><path fill="white" d="M38 50l4 11 11 4-11 4-4 11-4-11-11-4 11-4zm211 61 4 10 10 4-10 4-4 10-4-10-10-4 10-4z"/>${['#8982fc','#61bcff','#49e6ce','#a7ed8b','#ffda45'].map((color,i)=>`<g transform="translate(150 ${149-i*18-(i===4?22:0)}) scale(${1-i*.07})" fill="${color}"><path d="M-91 0L0 -38 91 0V20L0 58 -91 20Z"/><path fill="#fff" opacity=".25" d="M-91 0L0 -38 91 0 0 38Z"/><path fill="#192755" opacity=".3" d="M0 38L91 0V20L0 58Z"/></g>`).join('')}</svg>`
+ document.querySelector('section').append(link)
+}
+</script></html>
