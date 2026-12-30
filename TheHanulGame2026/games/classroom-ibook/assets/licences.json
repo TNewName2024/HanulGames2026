@@ -1,0 +1,118 @@
+{
+  "assets": [
+    {
+      "id": "googlefonts:font:Jua",
+      "name": "Jua",
+      "author": "Woowahan Brothers",
+      "licence": "SIL Open Font License 1.1",
+      "source_page": "https://fonts.google.com/specimen/Jua",
+      "url": "https://fonts.gstatic.com/s/jua/v18/co3KmW9ljjAjc-DZCsKgsg.ttf",
+      "final_host": "fonts.gstatic.com",
+      "downloads": [
+        {
+          "url": "https://fonts.gstatic.com/s/jua/v18/co3KmW9ljjAjc-DZCsKgsg.ttf",
+          "final_host": "fonts.gstatic.com",
+          "sha256": "a1ad0976608d0dd6d298cb01de8431f20e9416b330dd8f58cb0e5f88cee39985",
+          "bytes": 2101500
+        }
+      ],
+      "date": "2026-12-27",
+      "path": "assets/fonts/jua",
+      "files": [
+        "Jua-Regular.ttf",
+        "OFL.txt"
+      ],
+      "bytes": 2105936,
+      "converted_from": {}
+    },
+    {
+      "id": "googlefonts:font:Black_Han_Sans",
+      "name": "Black Han Sans",
+      "author": "Zess Type",
+      "licence": "SIL Open Font License 1.1",
+      "source_page": "https://fonts.google.com/specimen/Black+Han+Sans",
+      "url": "https://fonts.gstatic.com/s/blackhansans/v24/ea8Aad44WunzF9a-dL6toA8r8nqVIXSkH-Hc.ttf",
+      "final_host": "fonts.gstatic.com",
+      "downloads": [
+        {
+          "url": "https://fonts.gstatic.com/s/blackhansans/v24/ea8Aad44WunzF9a-dL6toA8r8nqVIXSkH-Hc.ttf",
+          "final_host": "fonts.gstatic.com",
+          "sha256": "24b7f51ab85c91757f92a5767a4368b6bc68bf1cc667cd7d11278056bca7eaef",
+          "bytes": 979604
+        }
+      ],
+      "date": "2026-12-27",
+      "path": "assets/fonts/blackhan",
+      "files": [
+        "BlackHanSans-Regular.ttf",
+        "OFL.txt"
+      ],
+      "bytes": 984096,
+      "converted_from": {}
+    },
+    {
+      "name": "caught_voice.mp3",
+      "path": "assets/audio/caught_voice.mp3",
+      "author": "ElevenLabs Multilingual v2 (fal)",
+      "licence": "ElevenLabs, may ship inside a game, not as standalone files",
+      "source_page": "https://elevenlabs.io",
+      "bytes": 23867
+    },
+    {
+      "name": "hmm.mp3",
+      "path": "assets/audio/hmm.mp3",
+      "author": "ElevenLabs Multilingual v2 (fal)",
+      "licence": "ElevenLabs, may ship inside a game, not as standalone files",
+      "source_page": "https://elevenlabs.io",
+      "bytes": 16344
+    },
+    {
+      "name": "fail_voice.mp3",
+      "path": "assets/audio/fail_voice.mp3",
+      "author": "ElevenLabs Multilingual v2 (fal)",
+      "licence": "ElevenLabs, may ship inside a game, not as standalone files",
+      "source_page": "https://elevenlabs.io",
+      "bytes": 23031
+    },
+    {
+      "name": "writing.mp3",
+      "path": "assets/audio/writing.mp3",
+      "author": "ElevenLabs Sound Effects v2 (fal)",
+      "licence": "ElevenLabs, may ship inside a game, not as standalone files",
+      "source_page": "https://elevenlabs.io",
+      "bytes": 97845
+    },
+    {
+      "name": "typing.mp3",
+      "path": "assets/audio/typing.mp3",
+      "author": "ElevenLabs Sound Effects v2 (fal)",
+      "licence": "ElevenLabs, may ship inside a game, not as standalone files",
+      "source_page": "https://elevenlabs.io",
+      "bytes": 73394
+    },
+    {
+      "name": "stamp.mp3",
+      "path": "assets/audio/stamp.mp3",
+      "author": "ElevenLabs Sound Effects v2 (fal)",
+      "licence": "ElevenLabs, may ship inside a game, not as standalone files",
+      "source_page": "https://elevenlabs.io",
+      "bytes": 20732
+    },
+    {
+      "name": "win.mp3",
+      "path": "assets/audio/win.mp3",
+      "author": "ElevenLabs Sound Effects v2 (fal)",
+      "licence": "ElevenLabs, may ship inside a game, not as standalone files",
+      "source_page": "https://elevenlabs.io",
+      "bytes": 49571
+    },
+    {
+      "name": "bell.mp3",
+      "path": "assets/audio/bell.mp3",
+      "author": "ElevenLabs Sound Effects v2 (fal)",
+      "licence": "ElevenLabs, may ship inside a game, not as standalone files",
+      "source_page": "https://elevenlabs.io",
+      "bytes": 73394
+    }
+  ]
+}
